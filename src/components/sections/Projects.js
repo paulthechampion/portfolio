@@ -19,7 +19,7 @@ export default function Projects() {
           const primary = p.link || p.github;
           return (
             <li key={p.name} className="card project-card reveal">
-              <div className="project-media">
+              <div className={`project-media${p.logo ? " project-media--logo" : ""}`}>
                 <img src={p.img} alt={`${p.name} preview`} loading="lazy" />
               </div>
               <div className="project-body">

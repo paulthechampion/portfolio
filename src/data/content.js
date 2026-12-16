@@ -98,6 +98,7 @@ export const projects = [
   {
     name: "NV",
     img: nvPic,
+    logo: true, // square logo: show it whole instead of cropping
     type: "mobile",
     status: "building",
     link: "https://www.nv.luxury",
