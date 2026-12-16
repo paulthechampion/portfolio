@@ -1,19 +1,19 @@
 // All portfolio copy lives here, so updating the site never means touching layout code.
 import schwab from "../images/schwab.png";
 import sandP from "../images/SandP.png";
-import clownImg from "../images/clownchat.png";
+import clownImg from "../images/project-clownchat.jpg";
 import nvPic from "../images/nvicon.png";
-import rubixPic from "../images/rubixPic.png";
-import surveyPic from "../images/survey.jpg";
-import todoPic from "../images/todo.png";
-import peace from "../images/peace5.jpeg";
-import davito from "../images/davito.png";
-import nadaMain from "../images/nadanew.png";
+import rubixPic from "../images/project-rubix.jpg";
+import surveyPic from "../images/project-emaily.jpg";
+import todoPic from "../images/project-todo.jpg";
+import peace from "../images/project-peacemaker.jpg";
+import davito from "../images/project-davito.jpg";
+import nadaMain from "../images/project-nada.jpg";
 import getjob from "../images/getjob.jpg";
 
 export const profile = {
   name: "Paul Enwerem",
-  role: "Founder and CEO @ NV",
+  role: "Founder @ NV",
   highlight: "JavaScript Creator & Full-Stack Software Developer",
   tagline: "currently building Nkechukwu's Vision LTD (NV).",
   phone: "(437) 605-8812",
@@ -36,7 +36,7 @@ export const stats = [
 export const experience = [
   {
     period: "Now",
-    title: "Founder & CEO",
+    title: "Founder",
     company: "NV · Nkechukwu's Vision LTD",
     link: "https://www.nv.luxury",
     points: [
@@ -175,11 +175,11 @@ export const projects = [
     name: "NADA Create",
     img: nadaMain,
     type: "webapp",
-    status: "building",
+    status: "live",
     link: "https://nada-create.onrender.com/",
     github: "https://github.com/paulthechampion/nada-create",
-    words: "An e-commerce store for sportswear, especially soccer kits, with Paystack payments. Currently being fully rebuilt.",
-    skills: ["React", "Redux", "Node.js", "Express", "MongoDB", "Passport.js"]
+    words: "An e-commerce store for football jerseys. Shoppers pick a size, add a custom name and number, and check out with Paystack, with accounts, order history and an admin area for products.",
+    skills: ["Node.js", "Express", "MongoDB", "EJS", "Passport.js", "Paystack"]
   },
   {
     name: "Emaily",
@@ -198,7 +198,7 @@ export const projects = [
     status: "live",
     link: "https://todoapp-98rq.onrender.com/",
     github: "https://github.com/paulthechampion/todoApp",
-    words: "A full-stack to-do app that saves tasks and organizes them in a clear table.",
-    skills: ["React", "Node.js", "Express", "MongoDB"]
+    words: "A full-stack task manager with Today, Upcoming, Overdue and Completed views, priorities, due dates and a progress tracker.",
+    skills: ["Node.js", "Express", "MongoDB", "EJS", "Passport.js"]
   }
 ];
