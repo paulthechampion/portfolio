@@ -1,69 +1,55 @@
-import React, { useState, useEffect } from 'react';
-import './App.css';
-import Circle from './components/Circle';
-import Main from './components/Main';
-import { useMediaQuery } from 'react-responsive'
-import SwipeDetector from './components/SwipeDetector';
-import {BrowserRouter, Route,Routes} from "react-router-dom"
-import Question from './components/Question';
+import React, { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import "./App.css";
+import Home from "./components/Home";
+import Question from "./components/Question";
+import Glow from "./components/Glow";
+import atom from "./images/blueloadinggif.gif";
 
-function App() {
-    const isDesktopOrLaptop = useMediaQuery({
-        query: '(min-width: 809px)'
-    })
-
-    useEffect(() => {
-        const elements = document.querySelectorAll(".appear");
-        const rootMargin = isDesktopOrLaptop ? "0px 0px -200px 0px" : "0px 0px -120px 0px"
-        const observer = new IntersectionObserver(handleIntersection, {
-          root: null, // Use the viewport as the root
-          rootMargin,
-          threshold: 0, // Trigger when 10% of the element is visible
-        });
-      
-        elements.forEach((element) => {
-          observer.observe(element);
-        });
-      
-        function handleIntersection(entries, observer) {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("appeared");
-            } else {
-              entry.target.classList.remove("appeared");
-            }
-          });
-        }
-    },[]);
-      
-    
-    return (
-        <div className="App">
-          <BrowserRouter>
-            <div id='full-app'>
-            <div className='phone-logo-div'></div>
-              <Routes>
-                  <Route exact path="/" element={isDesktopOrLaptop  ? <Main/> : <SwipeDetector/> }/>
-                  <Route exact path="/start" element={<Question/> }/>
-              </Routes>
-            </div>
-              <Circle/>
-          </BrowserRouter>
-        </div>
-    );
+// A short branded intro on the first visit of a session (the original atom
+// loader), instead of making every visitor wait six seconds.
+function Splash() {
+  const [phase, setPhase] = useState(() => (sessionStorage.getItem("pe-seen") ? "done" : "show"));
+  useEffect(() => {
+    if (phase !== "show") return;
+    sessionStorage.setItem("pe-seen", "1");
+    const t1 = setTimeout(() => setPhase("hide"), 1100);
+    const t2 = setTimeout(() => setPhase("done"), 1700);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [phase]);
+  if (phase === "done") return null;
+  return (
+    <div className={`splash ${phase === "hide" ? "splash-hide" : ""}`} aria-hidden="true">
+      <img src={atom} alt="" />
+    </div>
+  );
 }
 
-document.addEventListener("DOMContentLoaded", function() { 
-  setTimeout(loadingGif, 6000);
+function Shell() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!window.location.hash) window.scrollTo(0, 0);
+  }, [pathname]);
+  return (
+    <>
+      <Splash />
+      {pathname !== "/start" && <Glow />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/start" element={<Question />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </>
+  );
+}
 
-  function loadingGif() {
-    let root = document.getElementById("root")
-    document.getElementById("full-app").style.opacity=1 
-    document.getElementById("full-app").style.pointerEvents = 'unset'
-    root.style.backgroundImage="none"
-    root.style.backgroundColor="unset"
-    root.style.position="unset"
-  }
-})
-
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Shell />
+    </BrowserRouter>
+  );
+}

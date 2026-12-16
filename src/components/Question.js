@@ -1,181 +1,123 @@
-import React from "react";
-import logo from '../images/blueloadinggif.gif'
-export default class MyForm extends React.Component {
-    constructor(props) {
-        super(props);
-        this.submitForm = this.submitForm.bind(this);
-        this.state = {
-            status: ""
-        };
+import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { FiArrowLeft, FiCheckCircle, FiSend } from "react-icons/fi";
+import atom from "../images/blueloadinggif.gif";
+
+const FORM_URL = "https://formspree.io/f/xqkggvpd";
+
+const ABOUT_YOU = [
+  { name: "Name", label: "Your name", placeholder: "Jane Doe", required: true },
+  { name: "Contact Info", label: "Email, phone number, or both", placeholder: "jane@company.com, (647) 555-0123", required: true }
+];
+
+const ABOUT_PROJECT = [
+  { name: "Project Name", label: "Name of your business or project", placeholder: "Project name", required: true },
+  { name: "Project services and products", label: "What services or products do you offer?", placeholder: "Services and products", required: true },
+  { name: "company value propositions", label: "What makes your company stand out in the market?", placeholder: "Your value proposition" },
+  { name: "Do you want e-commerce?", label: "Should your website sell online (e-commerce)?", options: ["Yes, I want e-commerce", "No e-commerce needed"] },
+  { name: "Company colors", label: "What are your brand colours?", placeholder: "e.g. Navy and gold" },
+  { name: "Base shapes for company", label: "Any shapes or visual style that represent your brand?", placeholder: "e.g. Rounded, geometric, minimal" },
+  { name: "Current website link", label: "Is this a redesign? If so, share your current website.", placeholder: "https://" },
+  { name: "Do you have a domain?", label: "Have you already bought a domain name and hosting?", options: ["Yes, I have a domain", "No, not yet"] },
+  { name: "Do you have a Logo?", label: "Do you have a logo or specific images for the project?", options: ["Yes, I have a logo", "No, I need one"] },
+  { name: "Example website benchmark link", label: "Share any websites you like as examples.", placeholder: "Links to sites you admire" },
+  { name: "Base tabs (topics or subjects)", label: "What main pages or sections should the homepage have?", placeholder: "e.g. Home, Services, About, Contact" },
+  { name: "Project Budget and Time", label: "What's your budget and preferred timeline?", placeholder: "e.g. $3,000, launch in 6 weeks", required: true },
+  { name: "Specific requirements and features", label: "Anything else? Specific features, functions, ideas.", placeholder: "Tell me everything you imagine", textarea: true }
+];
+
+function Question({ q, n }) {
+  return (
+    <div className="q-item">
+      <p className="q-label">
+        <span className="q-num">{String(n).padStart(2, "0")}</span>
+        {q.label} {q.required && <span className="q-req">*</span>}
+      </p>
+      {q.options ? (
+        <div className="q-options">
+          {q.options.map((o) => (
+            <label key={o} className="q-option">
+              <input type="radio" name={q.name} value={o} />
+              <span>{o}</span>
+            </label>
+          ))}
+        </div>
+      ) : q.textarea ? (
+        <textarea name={q.name} rows={4} placeholder={q.placeholder} required={q.required} />
+      ) : (
+        <input type="text" name={q.name} placeholder={q.placeholder} required={q.required} />
+      )}
+    </div>
+  );
+}
+
+export default function Questionnaire() {
+  const [status, setStatus] = useState("idle");
+  const formRef = useRef(null);
+
+  useEffect(() => {
+    const prev = document.title;
+    document.title = "PaulTheChampion | Project Questionnaire";
+    return () => (document.title = prev);
+  }, []);
+
+  async function submit(e) {
+    e.preventDefault();
+    setStatus("sending");
+    try {
+      const res = await fetch(FORM_URL, { method: "POST", body: new FormData(e.target), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error();
+      e.target.reset();
+      setStatus("sent");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setStatus("error");
     }
+  }
 
-    componentDidMount() {
-        // Get the element by its ID
-        const divElement = document.getElementById('circleDiv');
-    
-        // Check if the element exists before attempting to hide it
-        if (divElement) {
-          // Set the display property to "none" to hide it
-          divElement.style.display = 'none';
-        }
-      }
+  return (
+    <div className="q-page">
+      <div className="q-wrap">
+        <Link to="/" className="text-link q-back"><FiArrowLeft /> Back to portfolio</Link>
 
-    handleClearForm = () => {
-        document.getElementById('question-form').reset()
-    }
+        <header className="q-header">
+          <img src={atom} alt="" className="q-atom" />
+          <p className="eyebrow">Start a project</p>
+          <h1>Quick project questionnaire</h1>
+          <p>Answer a few questions so I can understand your vision and get started as soon as possible. It takes about five minutes.</p>
+        </header>
 
-    render() {
-        const { status } = this.state;
+        {status === "sent" ? (
+          <div className="card form-success q-success">
+            <FiCheckCircle />
+            <h3>Thank you!</h3>
+            <p>I've received your answers and will contact you within 24 hours.</p>
+            <Link to="/" className="btn btn-ghost">Back to portfolio</Link>
+          </div>
+        ) : (
+          <form ref={formRef} className="q-form" onSubmit={submit}>
+            <fieldset className="card q-section">
+              <legend>About you</legend>
+              {ABOUT_YOU.map((q, i) => <Question key={q.name} q={q} n={i + 1} />)}
+            </fieldset>
+            <fieldset className="card q-section">
+              <legend>About your project</legend>
+              {ABOUT_PROJECT.map((q, i) => <Question key={q.name} q={q} n={i + 1} />)}
+            </fieldset>
 
-        return (
-                <div className="question-div" id="question">
-                    
-                        <div className="main-question-form appear">
-                            <form
-                                className="question-form"
-                                onSubmit={this.submitForm}
-                                action="https://formspree.io/f/xqkggvpd"
-                                method="POST"
-                                id="question-form"
-                            >   
-                                <div className="question-form-div header">
-                                    <h1>Quick Questionnaire</h1>
-                                    <p>Fill this Questionnaire to begin project ASAP</p>
-                                </div>
-                                
-                                <h1 className="phone-q-h2">Questions about you</h1>
+            {status === "error" && <p className="form-error">Something went wrong sending your answers. Please try again.</p>}
 
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">1. Client name</label><br/>
-                                    <input type="text" required className="question-input " name="Name" placeholder="Type in your Name"/><br/>
-                                </div>
+            <div className="q-actions">
+              <button type="button" className="btn btn-ghost" onClick={() => formRef.current?.reset()}>Reset form</button>
+              <button className="btn btn-primary" disabled={status === "sending"}>
+                {status === "sending" ? "Sending…" : <>Submit answers <FiSend /></>}
+              </button>
+            </div>
+          </form>
+        )}
 
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">2. Email, Phone number or both</label><br/>
-                                    <input type="text" className="question-input " required name="Contact Info" placeholder="customer@email.com, (647)-534-2898"/><br/>
-                                </div>
-                                
-                                <h1 className="phone-q-h2">Questions about your project</h1>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Name">1. Name of business / project</label><br/>
-                                    <input type="text" required className="question-input " name="Project Name" placeholder="Project Name"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Goals">2. What services and / or products do you offer?</label><br/>
-                                    <input type="text" required className="question-input " name="Project services and products" placeholder="Project services and products"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Design and Branding">3. What are your company’s value propositions to the market?</label><br/>
-                                    <input type="text" className="question-input " name="company value propositions" placeholder="Company value propositions"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Functionalities">4. Would you want your website to be an e-commerce platform (ie sales through the website)?</label><br/>
-                                    <label for="Yes">Yes</label>
-                                    <input type="radio" name="Do you want e-commerce?" value="Yes I want e-commerce" className="first-radio"/><br/>
-                                    <label for="Yes">No</label>
-                                    <input type="radio" name="Do you want e-commerce?" value="No I don't want e-commerce" className="second-radio"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">5. What are the base colors representing your company?</label><br/>
-                                    <input type="text" className="question-input " name="Company colors" placeholder="Company colors"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">6. What are the base shapes representing your company?</label><br/>
-                                    <input type="text" className="question-input " name="Base shapes for company" placeholder="Base shapes for company"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">7. Is this project is for re-designing your website / webapp? If so, please provide the current website to be revised.</label><br/>
-                                    <input type="text" className="question-input " name="Current website link" placeholder="Current website link"/><br/>
-                                </div>
-                            
-                                <div className="question-form-div input">
-                                    <label for="Domain and Hosting">8. Have you already purchased a domain name and hosting for your project?</label><br/>
-                                    <label for="Yes">Yes</label>
-                                    <input type="radio" name="Do you have a domain?" value="Yes I have domain" className="first-radio"/><br/>
-                                    <label for="Yes">No</label>
-                                    <input type="radio" name="Do you have a domain?" value="No I don't have a domain" className="second-radio"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Logo">9. Do you have a Logo or specific pictures for your project?</label><br/>
-                                    <label for="Yes">Yes</label>
-                                    <input type="radio" name="Do you have a Logo?" value="Yes I have Logo" className="first-radio"/><br/>
-                                    <label for="Yes">No</label>
-                                    <input type="radio" name="Do you have a Logo?" value="No I don't have a Lodo" className="second-radio"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">8. Provide example websites you may have as a benchmark.</label><br/>
-                                    <input type="text" className="question-input " name="Example website benchmark link" placeholder="Example website benchmark link"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">9. What would be your base tabs (topics or subjects) on the homepage?</label><br/>
-                                    <input type="text" className="question-input " name="Base tabs (topics or subjects)" placeholder="Base tabs (topics or subjects)"/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">10. What is your budget and preferred timeline for this project?</label><br/>
-                                    <input type="text" className="question-input " name="Project Budget and Time" placeholder="Project budget and timeline" required/><br/>
-                                </div>
-
-                                <div className="question-form-div input">
-                                    <label for="Project Budget and Time">11. Provide any other requirements to discuss (ie. Specific features, functions, your imagination, etc)</label><br/>
-                                    <input type="text" className="question-input " name="Specific requirements and features" placeholder="Specific requirements and features"/><br/>
-                                </div>
-
-                                
-
-                                
-
-                                <div className="question-send">
-                                    <div>
-                                        {status === "SUCCESS" ? <p className="status">Thank You! I will contact you in 24hrs Max</p> : <button  className="subsub question-sub" >Submit</button>}
-                                        {status === "ERROR" && <p className="status error">Error!!</p>}
-                                    </div>
-
-                                    <div>
-                                        <button className="clear-form" onClick={this.handleClearForm}>
-                                            Reset Form
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-
-                            <div className="question-conclusion">
-                                <p>This was solely created to help Clients manifest their dream websites and web applications.</p>
-
-                                <img src={logo} alt="logo" className="question-logo"/><a href="/">View my portfolio</a><img src={logo} alt="logo" className="question-logo"/>
-                            </div>
-                        </div>
-                    </div>
-        );
-    }
-
-    submitForm(ev) {
-    ev.preventDefault();
-    const form = ev.target;
-    const data = new FormData(form);
-    const xhr = new XMLHttpRequest();
-    xhr.open(form.method, form.action);
-    xhr.setRequestHeader("Accept", "application/json");
-    xhr.onreadystatechange = () => {
-        if (xhr.readyState !== XMLHttpRequest.DONE) return;
-        if (xhr.status === 200) {
-        form.reset();
-        this.setState({ status: "SUCCESS" });
-        } else {
-        this.setState({ status: "ERROR" });
-        }
-    };
-    xhr.send(data);
-    setTimeout(() => { this.setState({status:null}) }, 10000);
-    }
-    }
+        <p className="q-foot">Built to help clients bring their dream websites and web applications to life.</p>
+      </div>
+    </div>
+  );
+}
