@@ -1,7 +1,7 @@
+import Logo from "./Logo";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiCheckCircle, FiSend } from "react-icons/fi";
-import atom from "../images/blueloadinggif.gif";
 
 const FORM_URL = "https://formspree.io/f/xqkggvpd";
 
@@ -81,7 +81,7 @@ export default function Questionnaire() {
         <Link to="/" className="text-link q-back"><FiArrowLeft /> Back to portfolio</Link>
 
         <header className="q-header">
-          <img src={atom} alt="" className="q-atom" />
+          <Logo size={56} className="q-logo" />
           <p className="eyebrow">Start a project</p>
           <h1>Quick project questionnaire</h1>
           <p>Answer a few questions so I can understand your vision and get started as soon as possible. It takes about five minutes.</p>

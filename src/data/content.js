@@ -62,7 +62,7 @@ export const experience = [
     period: "2020 — 2021",
     title: "Software Developer",
     company: "Davito Immigration Services",
-    link: "https://davito-5ce982e3b333.herokuapp.com",
+    link: "https://davito.netlify.app/",
     points: [
       "Led a team of five (developers, a UI/UX designer, a QA tester and a project manager) to build the company's website.",
       "Made the immigration process to Canada easier to understand by showcasing services and certifications clearly.",
@@ -127,7 +127,6 @@ export const projects = [
     name: "GetJob.ca",
     img: getjob,
     type: "webapp",
-    status: "soon",
     link: "", // add https://getjob.ca once it's deployed
     words: "An AI-powered job search platform for Canadian job seekers. It pulls live postings from job boards and company career pages, scores each one against your resume, writes a tailored resume and cover letter for every application, applies to no-login company forms, and coaches you for interviews with AI feedback.",
     skills: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Google Gemini", "Puppeteer"]
@@ -137,7 +136,7 @@ export const projects = [
     img: peace,
     type: "website",
     status: "live",
-    link: "https://www.peacemakerautos.com/",
+    link: "https://peacemakerautos.netlify.app/",
     github: "https://github.com/paulthechampion/peacemaker",
     words: "A clean landing and contact website for PeaceMaker Autos LTD, a one-stop shop for quality used cars and premium parts, specializing in the acquisition, salvage, refurbishment and sale of top-tier automotive components.",
     skills: ["React", "Node.js", "JavaScript", "CSS"]
@@ -147,7 +146,7 @@ export const projects = [
     img: clownImg,
     type: "webapp",
     status: "live",
-    link: "https://clownchat-4d7596ea71a2.herokuapp.com",
+    link: "https://clownchat.onrender.com/",
     github: "https://github.com/paulthechampion/ClownChat",
     words: "A comical real-time messaging app built with Express, Node.js, the EJS view engine and Socket.IO.",
     skills: ["Node.js", "Express", "Socket.IO", "MongoDB", "EJS"]
@@ -157,7 +156,7 @@ export const projects = [
     img: rubixPic,
     type: "webapp",
     status: "live",
-    link: "https://rubix-1ac5f63cb7fb.herokuapp.com",
+    link: "https://rubix-i5zk.onrender.com/",
     github: "https://github.com/paulthechampion/rubix",
     words: "A full-stack online library that stores authors and their books and lets readers open books right in the browser, using PDF.js.",
     skills: ["Node.js", "Express", "MongoDB", "PDF.js", "EJS"]
@@ -167,7 +166,7 @@ export const projects = [
     img: davito,
     type: "website",
     status: "live",
-    link: "https://davito-5ce982e3b333.herokuapp.com",
+    link: "https://davito.netlify.app/",
     github: "https://github.com/paulthechampion/Davito-services",
     words: "Website for a Canadian immigration company that helps people move to Canada and manage their status and immigration needs.",
     skills: ["React", "Node.js", "Express", "JavaScript"]
@@ -177,7 +176,7 @@ export const projects = [
     img: nadaMain,
     type: "webapp",
     status: "building",
-    link: "https://nada-a2b520902894.herokuapp.com",
+    link: "https://nada-create.onrender.com/",
     github: "https://github.com/paulthechampion/nada-create",
     words: "An e-commerce store for sportswear, especially soccer kits, with Paystack payments. Currently being fully rebuilt.",
     skills: ["React", "Redux", "Node.js", "Express", "MongoDB", "Passport.js"]
@@ -187,7 +186,7 @@ export const projects = [
     img: surveyPic,
     type: "webapp",
     status: "live",
-    link: "https://emailyy-ccee99329400.herokuapp.com",
+    link: "https://email-list-j0et.onrender.com/",
     github: "https://github.com/paulthechampion/email-list",
     words: "A survey service that sends surveys to a list of emails and collects feedback, with Stripe payments and SendGrid email delivery.",
     skills: ["React", "Redux", "Node.js", "Express", "MongoDB", "Stripe", "SendGrid"]
@@ -197,7 +196,7 @@ export const projects = [
     img: todoPic,
     type: "webapp",
     status: "live",
-    link: "https://xtodox-4eec1b19854a.herokuapp.com/signin",
+    link: "https://todoapp-98rq.onrender.com/",
     github: "https://github.com/paulthechampion/todoApp",
     words: "A full-stack to-do app that saves tasks and organizes them in a clear table.",
     skills: ["React", "Node.js", "Express", "MongoDB"]

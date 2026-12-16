@@ -7,7 +7,7 @@ import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
 import Contact from "./sections/Contact";
 import { profile } from "../data/content";
-import logo from "../images/siphle-nobg.png";
+import Logo from "./Logo";
 
 function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0]);
@@ -74,7 +74,7 @@ export default function Home() {
       {/* Mobile top bar */}
       <div className={`topbar ${scrolled ? "topbar-solid" : ""}`}>
         <a href="#top" className="topbar-brand" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <img src={logo} alt="" /> {profile.name}
+          <Logo size={30} /> {profile.name}
         </a>
         <button className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="Open menu">
           <FiMenu />

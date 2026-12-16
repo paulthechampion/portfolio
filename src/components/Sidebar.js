@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FaGithub, FaTwitter, FaLinkedin, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
 import { FiArrowUpRight, FiFileText } from "react-icons/fi";
 import { profile } from "../data/content";
+import Logo from "./Logo";
 import resume from "../images/pauls-resume.pdf";
 
 export const NAV = [
@@ -38,7 +39,7 @@ export default function Sidebar({ active }) {
     <header className="sidebar">
       <div className="sidebar-inner">
         <div className="intro reveal">
-          <p className="eyebrow">Hi, my name is</p>
+          <p className="eyebrow intro-eyebrow"><Logo size={30} className="intro-logo" /> Hi, my name is</p>
           <h1 className="name">{profile.name}</h1>
           <p className="role">{profile.role}</p>
           <p className="tagline">
